@@ -1,5 +1,5 @@
 function genererContenu() {
-  // Obtenir l'élément avec l'id démo et lui ajouter des éléments h2 et p
+  // Obtenir l'élément avec l'id démo et lui ajouter des éléments h2, aside et p
   const demo = document.getElementById("demo");
 
   const n = parseInt(document.getElementById("qty").value);
@@ -9,16 +9,30 @@ function genererContenu() {
   demo.innerHTML = "";
 
   for (let i = 0; i < n; i++) {
-    // 2. h2 : texte du Titre + index
+    // h2 : texte du Titre + index
     const h2 = document.createElement("h2");
     h2.textContent = titre + " " + i;
     demo.appendChild(h2);
 
-    // 3. p : texte du champ Texte + index
+    // aside : entre le h2 et le p
+    const aside = document.createElement("aside");
+    aside.textContent = "Plus de détails à propos de: " + i;
+    demo.appendChild(aside);
+
+    // p : texte du champ Texte + index
     const p = document.createElement("p");
     p.textContent = contenu + " " + i;
     demo.appendChild(p);
-  }
+
+    // Gestionnaires d'événements sur le h2
+    h2.addEventListener("mouseenter", function () {
+      aside.classList.add("show");
+    });
+
+    h2.addEventListener("mouseleave", function () {
+      aside.classList.remove("show");
+    });
+  } 
 }
   
 function changerStyle() {

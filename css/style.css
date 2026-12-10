@@ -23,6 +23,7 @@ aside.show {
     animation: slide 0.75s forwards;
     animation-delay: 0;
     overflow: auto;
+ 
 }
 
 @-webkit-keyframes slide {
